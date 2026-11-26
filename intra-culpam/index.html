@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>INTRA CULPAM — Demo Jugable</title>
+  <link rel="stylesheet" href="./styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="game-root">
+    <canvas id="game-canvas"></canvas>
+
+    <!-- Subtle cinematic overlays -->
+    <div id="vignette-overlay"></div>
+    <div id="damage-flash"></div>
+    <div id="fade-overlay" class="visible"></div>
+
+    <!-- Title Screen -->
+    <div id="title-screen" class="screen-overlay active">
+      <div class="title-content">
+        <p class="title-tag">DEMO JUGABLE · NIVEL 1 COMPLETO</p>
+        <h1 class="game-title">INTRA CULPAM</h1>
+        <p class="title-sub">Explora. Observa. Recuerda. Escapa antes de que la sombra te alcance.</p>
+        <div class="controls-guide">
+          <div class="control-item"><kbd>←</kbd> <kbd>→</kbd> <span>Caminar lateralmente</span></div>
+          <div class="control-item"><kbd>E</kbd> / <kbd>Espacio</kbd> <span>Interactuar / Examinar</span></div>
+          <div class="control-item"><kbd>1</kbd>-<kbd>9</kbd> / Click <span>Seleccionar objeto del inventario</span></div>
+          <div class="control-item"><kbd>C</kbd> <span>Combinar objetos seleccionados</span></div>
+        </div>
+        <button id="btn-start" class="horror-btn">DESPERTAR</button>
+      </div>
+    </div>
+
+    <!-- In-Game HUD -->
+    <div id="hud" class="hidden">
+      <!-- Top Left: Discreet Health & Room Name -->
+      <div id="status-panel">
+        <div id="room-label">HABITACIÓN</div>
+        <div id="hp-container" title="Estado vital">
+          <span class="hp-label">HP</span>
+          <div class="hp-track">
+            <div id="hp-bar" style="width: 100%"></div>
+          </div>
+          <span id="hp-value">100</span>
+        </div>
+      </div>
+
+      <!-- Top Right: Audio / Controls Toggle -->
+      <div id="top-controls">
+        <button id="btn-mute" class="icon-btn" title="Silenciar / Activar sonido">🔊</button>
+        <button id="btn-help" class="icon-btn" title="Controles">?</button>
+      </div>
+
+      <!-- Contextual Interaction Prompt -->
+      <div id="interact-prompt" class="hidden">
+        <span class="prompt-key">E</span>
+        <span id="interact-text">Examinar</span>
+      </div>
+
+      <!-- Dialogue Box -->
+      <div id="dialogue-box" class="hidden">
+        <div id="dialogue-speaker" class="hidden"></div>
+        <p id="dialogue-text"></p>
+      </div>
+
+      <!-- Bottom Inventory Bar -->
+      <div id="inventory-bar">
+        <div class="inventory-header">
+          <span>INVENTARIO</span>
+          <span id="selected-item-hint">Selecciona un objeto para usarlo o combinarlo</span>
+          <button id="btn-combine" class="combine-btn hidden">COMBINAR</button>
+        </div>
+        <div id="inventory-slots"></div>
+      </div>
+    </div>
+
+    <!-- Puzzle & Inspection Modals -->
+    <div id="modal-backdrop" class="hidden">
+      <div id="modal-card">
+        <button id="modal-close" class="modal-close-btn" title="Cerrar [Esc]">✕</button>
+        <h2 id="modal-title"></h2>
+        <p id="modal-desc"></p>
+        <div id="modal-body"></div>
+      </div>
+    </div>
+
+    <!-- First-Person Interactive Overlay (Pig Knife Trace & Well Fishing) -->
+    <div id="fp-overlay" class="hidden">
+      <div id="fp-banner">
+        <span id="fp-title"></span>
+        <span id="fp-subtitle"></span>
+      </div>
+      <canvas id="fp-canvas" class="hidden"></canvas>
+      <div id="fp-well-controls" class="hidden">
+        <div class="well-meter">
+          <span id="well-status-text">Baja el gancho hasta el fondo del pozo</span>
+          <div class="well-track"><div id="well-depth-bar" style="width: 0%"></div></div>
+        </div>
+        <button id="btn-well-action" class="horror-btn">MANTENER PARA BAJAR EL GANCHO</button>
+      </div>
+      <button id="btn-fp-cancel" class="fp-cancel-btn">Volver atrás [Esc]</button>
+    </div>
+
+    <!-- Death Screen -->
+    <div id="death-screen" class="screen-overlay hidden">
+      <div class="death-content">
+        <h1 class="death-title">LA CULPA TE HA CONSUMIDO</h1>
+        <p class="death-sub">La sombra no te dejará salir tan fácilmente.</p>
+        <button id="btn-retry" class="horror-btn danger">VOLVER A INTENTAR</button>
+      </div>
+    </div>
+
+    <!-- End of Demo Screen -->
+    <div id="ending-screen" class="screen-overlay hidden">
+      <div class="ending-content">
+        <h1 class="ending-title">FIN DEL DEMO</h1>
+        <p class="ending-sub">Esto apenas comienza...</p>
+        <p class="ending-note">Juego completo próximamente.</p>
+        <button id="btn-replay" class="horror-btn">JUGAR DE NUEVO</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
